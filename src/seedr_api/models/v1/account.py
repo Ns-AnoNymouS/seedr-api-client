@@ -6,19 +6,24 @@ from pydantic import BaseModel, ConfigDict
 
 
 class V1WishlistItem(BaseModel):
-    """A wishlist entry returned inside get_settings.account.wishlist."""
+    """A wishlist entry returned inside get_settings.account.wishlist.
+
+    Every field is optional: Seedr returns entries with ``title: null``
+    (and may omit others), and one bad entry must not make the whole
+    get_settings response fail to parse.
+    """
 
     model_config = ConfigDict(extra="ignore")
 
-    id: int
-    user_id: int
-    title: str
-    size: int
-    torrent_hash: str
-    torrent_magnet: str
-    created: str
-    added: int
-    is_private: int
+    id: int | None = None
+    user_id: int | None = None
+    title: str | None = None
+    size: int | None = None
+    torrent_hash: str | None = None
+    torrent_magnet: str | None = None
+    created: str | None = None
+    added: int | None = None
+    is_private: int | None = None
 
 
 class _V1Settings(BaseModel):
@@ -44,7 +49,7 @@ class _V1Account(BaseModel):
     bandwidth_used: int
     package_id: int
     package_name: str
-    wishlist: list[V1WishlistItem]
+    wishlist: list[V1WishlistItem] = []
     invites: int
     invites_accepted: int
 
